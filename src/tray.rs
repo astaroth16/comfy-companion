@@ -206,7 +206,7 @@ pub fn run_tray_loop_with_handler(
         };
 
         let tip = format!(
-            "Comfy Companion Plus v3.2.0 (127.0.0.1:{})",
+            "Comfy Companion Plus v3.3.0 (127.0.0.1:{})",
             state.bound_port()
         );
         let tip_u16: Vec<u16> = tip.encode_utf16().take(127).collect();

@@ -1,6 +1,6 @@
 <div align="center">
   <img src="assets/app_icon.png" alt="Comfy Companion Plus Icon" width="96" height="96" />
-  <h1>Comfy Companion Plus <code>v3.2.0</code></h1>
+  <h1>Comfy Companion Plus <code>v3.3.0</code></h1>
   <p><strong>App de escritorio standalone y multiplataforma en un solo ejecutable para Twitch, Kick y YouTube Live</strong></p>
   <p>
     <a href="https://github.com/astaroth16/comfy-companion/releases"><strong>Descargar Release para Windows (Portable .zip / .exe)</strong></a>
@@ -46,7 +46,7 @@ Aplicación **100% local, portable y autónoma** escrita en Rust que abre en su 
 
 ## Cómo usar la versión portable (Windows)
 
-1. Descargá `ComfyCompanionPlus-v3.2.0-Windows-Portable.zip` (o el ejecutable `comfy-companion.exe`) desde [**GitHub Releases**](https://github.com/astaroth16/comfy-companion/releases) y descomprimilo en una carpeta.
+1. Descargá `ComfyCompanionPlus-v3.3.0-Windows-Portable.zip` (o el ejecutable `comfy-companion.exe`) desde [**GitHub Releases**](https://github.com/astaroth16/comfy-companion/releases) y descomprimilo en una carpeta.
 2. Ejecutá `comfy-companion.exe`.
 3. Se abrirá la **ventana nativa de Comfy Companion Plus** (sin necesitar navegador externo) y quedará su icono en la bandeja del sistema junto al reloj de Windows. Al cerrar la ventana se minimiza a la bandeja para que los widgets de OBS sigan activos; para cerrar completamente usá **clic derecho en la bandeja → Salir**.
 
@@ -60,7 +60,7 @@ Aplicación **100% local, portable y autónoma** escrita en Rust que abre en su 
 
 ## Windows SmartScreen y firma digital
 
-El ejecutable incluye manifiesto de Windows (`asInvoker`, Win10/11, `PerMonitorV2`), metadatos de versión `3.2.0`, licencia MIT y checksums SHA-256 en cada release. Como todavía no cuenta con firma Authenticode comercial, SmartScreen puede mostrar un aviso en las primeras descargas. Consultá la guía completa de opciones (Microsoft Store MSIX, SignPath Foundation gratis, Certum Open Source SimplySign, etc.) en [`docs/code-signing.md`](docs/code-signing.md).
+El ejecutable incluye manifiesto de Windows (`asInvoker`, Win10/11, `PerMonitorV2`), metadatos de versión `3.3.0`, licencia MIT y checksums SHA-256 en cada release. Como todavía no cuenta con firma Authenticode comercial, SmartScreen puede mostrar un aviso en las primeras descargas. Consultá la guía completa de opciones (Microsoft Store MSIX, SignPath Foundation gratis, Certum Open Source SimplySign, etc.) en [`docs/code-signing.md`](docs/code-signing.md).
 
 ## URLs para Fuentes de Navegador en OBS
 
