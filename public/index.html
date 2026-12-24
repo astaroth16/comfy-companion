@@ -1478,6 +1478,256 @@
       box-shadow: 0 0 12px color-mix(in srgb, var(--px-accent) 32%, transparent);
     }
 
+    /* SKIN 5: VINYL & CASSETTE */
+    body[data-ui-skin="vinyl-cassette"] {
+      background-image: radial-gradient(circle at 20% 0%, rgba(217, 155, 82, 0.08), transparent 45%), repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 6px);
+      font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+    }
+    body[data-ui-skin="vinyl-cassette"] .brand h1,
+    body[data-ui-skin="vinyl-cassette"] .card-title,
+    body[data-ui-skin="vinyl-cassette"] .tab-btn {
+      font-family: 'Orbitron', 'Segoe UI', sans-serif;
+      letter-spacing: 0.5px;
+    }
+    body[data-ui-skin="vinyl-cassette"] .topbar,
+    body[data-ui-skin="vinyl-cassette"] .card {
+      border-radius: 12px;
+      border: 2px solid color-mix(in srgb, var(--px-accent) 45%, var(--px-border));
+      background-image: linear-gradient(160deg, rgba(255, 224, 178, 0.04), rgba(0, 0, 0, 0.22));
+      box-shadow: inset 0 1px 0 rgba(255, 224, 178, 0.14), 0 8px 24px rgba(0, 0, 0, 0.42);
+    }
+    body[data-ui-skin="vinyl-cassette"] button,
+    body[data-ui-skin="vinyl-cassette"] .tab-btn,
+    body[data-ui-skin="vinyl-cassette"] input,
+    body[data-ui-skin="vinyl-cassette"] select,
+    body[data-ui-skin="vinyl-cassette"] textarea {
+      border-radius: 8px;
+      font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    /* SKIN 6: CYBER SAKURA */
+    body[data-ui-skin="cyber-sakura"] {
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(244, 166, 194, 0.13), transparent 40%),
+        radial-gradient(circle at 90% 85%, rgba(124, 232, 255, 0.09), transparent 42%);
+      font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+    }
+    body[data-ui-skin="cyber-sakura"] .brand h1,
+    body[data-ui-skin="cyber-sakura"] .card-title {
+      letter-spacing: 0.6px;
+      color: #ffd6e6;
+    }
+    body[data-ui-skin="cyber-sakura"] .topbar,
+    body[data-ui-skin="cyber-sakura"] .card {
+      border-radius: 14px;
+      border: 1.5px solid rgba(244, 166, 194, 0.42);
+      background-image: linear-gradient(155deg, rgba(244, 166, 194, 0.08), rgba(124, 232, 255, 0.03));
+      box-shadow: 0 10px 26px rgba(15, 6, 18, 0.46), inset 0 1px 0 rgba(255, 230, 240, 0.18);
+    }
+    body[data-ui-skin="cyber-sakura"] button,
+    body[data-ui-skin="cyber-sakura"] .tab-btn {
+      border-radius: 999px;
+    }
+    body[data-ui-skin="cyber-sakura"] input,
+    body[data-ui-skin="cyber-sakura"] select,
+    body[data-ui-skin="cyber-sakura"] textarea {
+      border-radius: 10px;
+      border-color: rgba(244, 166, 194, 0.34);
+    }
+
+    /* SKIN 7: HOLO PRISM */
+    body[data-ui-skin="holo-prism"] {
+      background-image:
+        linear-gradient(125deg, rgba(168, 85, 247, 0.08), rgba(56, 189, 248, 0.07) 48%, rgba(236, 72, 153, 0.08));
+      font-family: 'Segoe UI', 'Inter', system-ui, sans-serif;
+    }
+    body[data-ui-skin="holo-prism"] .topbar,
+    body[data-ui-skin="holo-prism"] .card {
+      border-radius: 16px;
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background-image: linear-gradient(135deg, rgba(196, 181, 253, 0.11), rgba(103, 232, 249, 0.06) 50%, rgba(244, 114, 182, 0.09));
+      backdrop-filter: blur(10px) saturate(140%);
+      box-shadow: 0 12px 30px rgba(6, 4, 24, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.34);
+    }
+    body[data-ui-skin="holo-prism"] button,
+    body[data-ui-skin="holo-prism"] .tab-btn,
+    body[data-ui-skin="holo-prism"] .status-pill {
+      border-radius: 12px;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    body[data-ui-skin="holo-prism"] .tab-btn.active,
+    body[data-ui-skin="holo-prism"] .btn-primary {
+      background-image: linear-gradient(110deg, #a855f7, #06b6d4, #ec4899);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    /* SKIN 8: ARCADE CRT */
+    body[data-ui-skin="arcade-crt"] {
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.16) 0px,
+        rgba(0, 0, 0, 0.16) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+    }
+    body[data-ui-skin="arcade-crt"] .brand h1,
+    body[data-ui-skin="arcade-crt"] .card-title,
+    body[data-ui-skin="arcade-crt"] .tab-btn {
+      font-family: 'Silkscreen', 'Consolas', monospace;
+      letter-spacing: 0.4px;
+      text-shadow: 0 0 8px color-mix(in srgb, var(--px-accent) 45%, transparent);
+    }
+    body[data-ui-skin="arcade-crt"] .topbar,
+    body[data-ui-skin="arcade-crt"] .card {
+      border-radius: 10px;
+      border: 2px solid color-mix(in srgb, var(--px-info) 55%, var(--px-border));
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.5), 0 0 12px color-mix(in srgb, var(--px-info) 18%, transparent);
+    }
+    body[data-ui-skin="arcade-crt"] button,
+    body[data-ui-skin="arcade-crt"] .tab-btn,
+    body[data-ui-skin="arcade-crt"] input,
+    body[data-ui-skin="arcade-crt"] select,
+    body[data-ui-skin="arcade-crt"] textarea {
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+    }
+
+    /* SKIN 9: KAWAII PASTEL */
+    body[data-ui-skin="kawaii-pastel"] {
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(251, 207, 232, 0.16) 0%, transparent 32%),
+        radial-gradient(circle at 85% 20%, rgba(186, 230, 253, 0.16) 0%, transparent 30%),
+        radial-gradient(circle at 50% 90%, rgba(221, 214, 254, 0.14) 0%, transparent 36%);
+      font-family: 'Segoe UI', 'Rounded Mplus 1c', system-ui, sans-serif;
+    }
+    body[data-ui-skin="kawaii-pastel"] .topbar,
+    body[data-ui-skin="kawaii-pastel"] .card {
+      border-radius: 22px;
+      border: 2px dashed rgba(249, 168, 212, 0.55);
+      box-shadow: 0 8px 22px rgba(20, 8, 30, 0.30);
+    }
+    body[data-ui-skin="kawaii-pastel"] button,
+    body[data-ui-skin="kawaii-pastel"] .tab-btn,
+    body[data-ui-skin="kawaii-pastel"] .status-pill,
+    body[data-ui-skin="kawaii-pastel"] .badge-tag {
+      border-radius: 999px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+    body[data-ui-skin="kawaii-pastel"] input,
+    body[data-ui-skin="kawaii-pastel"] select,
+    body[data-ui-skin="kawaii-pastel"] textarea {
+      border-radius: 14px;
+    }
+
+    /* SKIN 10: TACTICAL MECHA */
+    body[data-ui-skin="tactical-mecha"] {
+      background-image:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 36px 36px;
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+    }
+    body[data-ui-skin="tactical-mecha"] .topbar,
+    body[data-ui-skin="tactical-mecha"] .card {
+      border-radius: 0;
+      border: 1.5px solid color-mix(in srgb, var(--px-warning) 55%, var(--px-border));
+      clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+    body[data-ui-skin="tactical-mecha"] .card-title,
+    body[data-ui-skin="tactical-mecha"] .brand h1,
+    body[data-ui-skin="tactical-mecha"] .tab-btn {
+      font-family: 'Orbitron', 'Consolas', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+    }
+    body[data-ui-skin="tactical-mecha"] button,
+    body[data-ui-skin="tactical-mecha"] .tab-btn,
+    body[data-ui-skin="tactical-mecha"] input,
+    body[data-ui-skin="tactical-mecha"] select,
+    body[data-ui-skin="tactical-mecha"] textarea {
+      border-radius: 2px;
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+    }
+
+    /* SKIN 11: LO-FI POLAROID */
+    body[data-ui-skin="lofi-polaroid"] {
+      background-image:
+        radial-gradient(circle at 80% 10%, rgba(254, 240, 138, 0.08), transparent 38%),
+        radial-gradient(circle at 18% 82%, rgba(253, 186, 116, 0.08), transparent 40%);
+      font-family: 'Segoe UI', Georgia, serif;
+    }
+    body[data-ui-skin="lofi-polaroid"] .topbar,
+    body[data-ui-skin="lofi-polaroid"] .card {
+      border-radius: 4px;
+      border: 1.5px solid rgba(255, 245, 230, 0.30);
+      border-bottom-width: 8px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+    }
+    body[data-ui-skin="lofi-polaroid"] .brand h1,
+    body[data-ui-skin="lofi-polaroid"] .card-title {
+      font-family: Georgia, 'Segoe UI', serif;
+      letter-spacing: 0.3px;
+    }
+    body[data-ui-skin="lofi-polaroid"] button,
+    body[data-ui-skin="lofi-polaroid"] .tab-btn,
+    body[data-ui-skin="lofi-polaroid"] input,
+    body[data-ui-skin="lofi-polaroid"] select,
+    body[data-ui-skin="lofi-polaroid"] textarea {
+      border-radius: 6px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+
+    /* Subathon UI helpers */
+    .sub-calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 8px;
+    }
+    .sub-rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 8px;
+    }
+    .sub-rule-item {
+      background: var(--px-surface-2);
+      border: 1.5px solid var(--px-border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+    }
+    .sub-rule-item label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sub-rule-inputs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .sub-rule-inputs input[type="number"] {
+      width: 68px;
+      padding: 4px 6px;
+      font-size: 12px;
+    }
+    .sub-clock-display {
+      font-family: 'Orbitron', 'Consolas', monospace;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+      color: var(--px-text);
+    }
+
     /* Full Twitch Stream Info Editor */
     .tw-stream-box {
       border-top: 2px solid var(--px-border);
@@ -1681,6 +1931,13 @@
             <option value="minimalist">Minimalista</option>
             <option value="frutiger-aero">Frutiger Aero (Glass)</option>
             <option value="retrowave">Retrowave 80s</option>
+            <option value="vinyl-cassette">Vinyl & Cassette</option>
+            <option value="cyber-sakura">Cyber Sakura</option>
+            <option value="holo-prism">Holo Prism</option>
+            <option value="arcade-crt">Arcade CRT</option>
+            <option value="kawaii-pastel">Kawaii Pastel</option>
+            <option value="tactical-mecha">Tactical Mecha</option>
+            <option value="lofi-polaroid">Lo-Fi Polaroid</option>
           </select>
         </div>
         <div class="theme-switcher">
@@ -2269,6 +2526,13 @@
                   <span class="url-code" data-widget-path="/widgets/chat-stats.html">http://127.0.0.1:3800/widgets/chat-stats.html</span>
                 </div>
                 <button onclick="copyUrl('/widgets/chat-stats.html')">Copiar</button>
+              </div>
+              <div class="url-item">
+                <div class="url-meta">
+                  <span class="url-name">Maratón de Subs / Subathon (420x190)</span>
+                  <span class="url-code" data-widget-path="/widgets/subathon.html">http://127.0.0.1:3800/widgets/subathon.html</span>
+                </div>
+                <button onclick="copyUrl('/widgets/subathon.html')">Copiar</button>
               </div>
             </div>
             <div style="margin-top:8px; font-size:11px; color:var(--px-muted); background:var(--px-surface-2); border:1px dashed var(--px-border); padding:7px 10px; border-radius:6px;">
@@ -3541,6 +3805,155 @@
             <div id="ga-entries-chips" class="tw-tags-wrap"></div>
             <div id="ga-winners-list" style="font-size:12px; color:var(--px-muted);"></div>
           </section>
+
+          <!-- MARATÓN DE SUBS (SUBATHON MULTIPLATAFORMA) -->
+          <section class="card" id="subathon-card">
+            <div class="card-header">
+              <div class="card-title">⏱️ MARATÓN DE SUBS (TWITCH · KICK · YOUTUBE)</div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn-cyan" onclick="subathonAction('start')">▶️ Iniciar</button>
+                <button onclick="subathonAction('pause')">⏸️ Pausar</button>
+                <button class="btn-danger" onclick="subathonAction('reset')">↺ Reiniciar</button>
+                <button class="btn-primary" onclick="saveSubathonConfig()">💾 Guardar</button>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; background:var(--px-surface-2); border:2px solid var(--px-border); padding:12px 14px; border-radius:10px;">
+              <div>
+                <div id="sub-live-status" style="font-size:11px; font-weight:800; color:var(--px-info); letter-spacing:0.08em;">EN PAUSA</div>
+                <div id="sub-live-clock" class="sub-clock-display">02:00:00</div>
+                <div id="sub-live-stats" style="font-size:12px; color:var(--px-muted);">Sumado: +0m 00s · Eventos: 0</div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button style="padding:5px 9px; font-size:12px;" onclick="subathonAddManual(-300)">-5m</button>
+                <button style="padding:5px 9px; font-size:12px;" onclick="subathonAddManual(60)">+1m</button>
+                <button style="padding:5px 9px; font-size:12px;" onclick="subathonAddManual(300)">+5m</button>
+                <button style="padding:5px 9px; font-size:12px;" onclick="subathonAddManual(900)">+15m</button>
+                <button style="padding:5px 9px; font-size:12px;" onclick="subathonAddManual(3600)">+1h</button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field" style="flex:2;">
+                <label>Título del Widget</label>
+                <input type="text" id="sub-title" value="MARATÓN DE SUBS" />
+              </div>
+              <div class="field" style="max-width:110px;">
+                <label>Inicial (min)</label>
+                <input type="number" id="sub-init-min" min="1" value="120" oninput="updateSubathonCalculator()" />
+              </div>
+              <div class="field" style="max-width:110px;">
+                <label>Límite (hs, 0=∞)</label>
+                <input type="number" id="sub-max-hs" min="0" step="0.5" value="0" oninput="updateSubathonCalculator()" />
+              </div>
+              <div class="field" style="max-width:95px;">
+                <label>Multiplic.</label>
+                <input type="number" id="sub-mult" min="0.1" max="10" step="0.1" value="1.0" oninput="updateSubathonCalculator()" />
+              </div>
+              <div class="field">
+                <label>Tema</label>
+                <select id="sub-theme">
+                  <option value="neon">Neón Synth</option>
+                  <option value="pixelart">Pixel Art</option>
+                  <option value="frutiger-aero">Frutiger Aero</option>
+                  <option value="gold-arcade">Oro Arcade</option>
+                  <option value="sakura">Sakura Soft</option>
+                </select>
+              </div>
+              <div class="field" style="max-width:75px;">
+                <label>Acento</label>
+                <input type="color" id="sub-accent" value="#ff2a85" />
+              </div>
+            </div>
+
+            <div style="display:flex; gap:14px; flex-wrap:wrap; font-size:12.5px;">
+              <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="sub-enabled" checked /> Maratón habilitada</label>
+              <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="sub-transparent" onchange="saveSubathonConfig()" /> Solo contador (transparente)</label>
+              <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="sub-announce" checked /> Anunciar en chat</label>
+              <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="sub-show-progress" checked /> Mostrar barra/resumen</label>
+              <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;"><input type="checkbox" id="sub-show-recent" checked /> Mostrar aviso +tiempo</label>
+            </div>
+
+            <div style="font-size:12px; font-weight:800; color:#c084fc;">🟣 REGLAS TWITCH (segundos sumados)</div>
+            <div class="sub-rule-grid">
+              <div class="sub-rule-item"><label><input type="checkbox" id="sub-r-tw-t1-en" checked /> Sub Tier 1 / Prime</label><div class="sub-rule-inputs"><input type="number" id="sub-r-tw-t1-s" min="0" value="300" oninput="updateSubathonCalculator()" /> seg</div></div>
+              <div class="sub-rule-item"><label><input type="checkbox" id="sub-r-tw-t2-en" checked /> Sub Tier 2</label><div class="sub-rule-inputs"><input type="number" id="sub-r-tw-t2-s" min="0" value="600" oninput="updateSubathonCalculator()" /> seg</div></div>
+              <div class="sub-rule-item"><label><input type="checkbox" id="sub-r-tw-t3-en" checked /> Sub Tier 3</label><div class="sub-rule-inputs"><input type="number" id="sub-r-tw-t3-s" min="0" value="1200" oninput="updateSubathonCalculator()" /> seg</div></div>
+              <div class="sub-rule-item"><label><input type="checkbox" id="sub-r-tw-gift-en" checked /> Gift Sub (c/u)</label><div class="sub-rule-inputs"><input type="number" id="sub-r-tw-gift-s" min="0" value="300" oninput="updateSubathonCalculator()" /> seg</div></div>
+              <div class="sub-rule-item"><label><input type="checkbox" id="sub-r-tw-bits-en" checked /> Bits</label><div class="sub-rule-inputs"><input type="number" id="sub-r-tw-bits-s" min="0" value="60" oninput="updateSubathonCalculator()" />s / <input type="number" id="sub-r-tw-bits-u" min="1" value="100" oninput="updateSubathonCalculator()" /> bits</div></div>
+              <div class="sub-rule-item"><label><input type="checkbox" id="sub-r-tw-follow-en" /> Follow</label><div class="sub-rule-inputs"><input type="number" id="sub-r-tw-follow-s" min="0" value="30" oninput="updateSubathonCalculator()" /> seg</div></div>
+              <div class="sub-rule-item"><label><input type="checkbox" id="sub-r-tw-raid-en" checked /> Raid</label><div class="sub-rule-inputs"><input type="number" id="sub-r-tw-raid-s" min="0" value="120" oninput="updateSubathonCalculator()" />s (min <input type="number" id="sub-r-tw-raid-m" min="1" value="2" /> v.)</div></div>
+            </div>
+
+            <div style="font-size:12px; font-weight:800; color:#53fc18;">🟢 REGLAS KICK (segundos sumados)</div>
+            <div class="sub-rule-grid">
+              <div class="sub-rule-item"><label><input type="checkbox" id="sub-r-k-sub-en" checked /> Sub Kick</label><div class="sub-rule-inputs"><input type="number" id="sub-r-k-sub-s" min="0" value="300" oninput="updateSubathonCalculator()" /> seg</div></div>
+              <div class="sub-rule-item"><label><input type="checkbox" id="sub-r-k-gift-en" checked /> Gift Sub (c/u)</label><div class="sub-rule-inputs"><input type="number" id="sub-r-k-gift-s" min="0" value="300" oninput="updateSubathonCalculator()" /> seg</div></div>
+              <div class="sub-rule-item"><label><input type="checkbox" id="sub-r-k-kicks-en" checked /> KICKs</label><div class="sub-rule-inputs"><input type="number" id="sub-r-k-kicks-s" min="0" value="60" oninput="updateSubathonCalculator()" />s / <input type="number" id="sub-r-k-kicks-u" min="1" value="100" oninput="updateSubathonCalculator()" /></div></div>
+              <div class="sub-rule-item"><label><input type="checkbox" id="sub-r-k-follow-en" /> Follow Kick</label><div class="sub-rule-inputs"><input type="number" id="sub-r-k-follow-s" min="0" value="30" oninput="updateSubathonCalculator()" /> seg</div></div>
+              <div class="sub-rule-item"><label><input type="checkbox" id="sub-r-k-host-en" checked /> Host Kick</label><div class="sub-rule-inputs"><input type="number" id="sub-r-k-host-s" min="0" value="120" oninput="updateSubathonCalculator()" />s (min <input type="number" id="sub-r-k-host-m" min="1" value="2" /> v.)</div></div>
+            </div>
+
+            <div style="font-size:12px; font-weight:800; color:#f87171;">🔴 REGLAS YOUTUBE LIVE (segundos sumados)</div>
+            <div class="sub-rule-grid">
+              <div class="sub-rule-item"><label><input type="checkbox" id="sub-r-yt-mem-en" checked /> Miembro YT</label><div class="sub-rule-inputs"><input type="number" id="sub-r-yt-mem-s" min="0" value="300" oninput="updateSubathonCalculator()" /> seg</div></div>
+              <div class="sub-rule-item"><label><input type="checkbox" id="sub-r-yt-gift-en" checked /> Gift Member (c/u)</label><div class="sub-rule-inputs"><input type="number" id="sub-r-yt-gift-s" min="0" value="300" oninput="updateSubathonCalculator()" /> seg</div></div>
+              <div class="sub-rule-item"><label><input type="checkbox" id="sub-r-yt-sc-en" checked /> Super Chat</label><div class="sub-rule-inputs"><input type="number" id="sub-r-yt-sc-s" min="0" value="60" oninput="updateSubathonCalculator()" />s / $<input type="number" id="sub-r-yt-sc-u" min="0.5" step="0.5" value="1" oninput="updateSubathonCalculator()" /></div></div>
+              <div class="sub-rule-item"><label><input type="checkbox" id="sub-r-yt-ss-en" checked /> Super Sticker</label><div class="sub-rule-inputs"><input type="number" id="sub-r-yt-ss-s" min="0" value="60" oninput="updateSubathonCalculator()" />s / $<input type="number" id="sub-r-yt-ss-u" min="0.5" step="0.5" value="1" oninput="updateSubathonCalculator()" /></div></div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span style="font-size:12px; font-weight:800; color:var(--px-info);">🎁 CANJES DE PUNTOS DEL CANAL (TWITCH / KICK)</span>
+              <button style="padding:4px 10px; font-size:12px;" onclick="addSubathonCpRuleRow()">➕ Añadir Canje</button>
+            </div>
+            <div id="sub-cp-rules-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+
+            <!-- CALCULADORA DE TIEMPO -->
+            <div style="background:var(--px-surface-2); border:2px dashed var(--px-info); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:10px;">
+              <div style="font-size:12px; font-weight:800; color:var(--px-info);">🧮 CALCULADORA DE TIEMPO POR POSIBLES CANJES</div>
+              <div class="sub-calc-grid">
+                <div class="field"><label>TW Sub T1</label><input type="number" id="sc-tw-t1" min="0" value="5" oninput="updateSubathonCalculator()" /></div>
+                <div class="field"><label>TW Sub T2</label><input type="number" id="sc-tw-t2" min="0" value="1" oninput="updateSubathonCalculator()" /></div>
+                <div class="field"><label>TW Sub T3</label><input type="number" id="sc-tw-t3" min="0" value="0" oninput="updateSubathonCalculator()" /></div>
+                <div class="field"><label>TW Gift Subs</label><input type="number" id="sc-tw-gift" min="0" value="5" oninput="updateSubathonCalculator()" /></div>
+                <div class="field"><label>TW Bits</label><input type="number" id="sc-tw-bits" min="0" step="100" value="500" oninput="updateSubathonCalculator()" /></div>
+                <div class="field"><label>TW Follows</label><input type="number" id="sc-tw-follow" min="0" value="10" oninput="updateSubathonCalculator()" /></div>
+                <div class="field"><label>TW Raids</label><input type="number" id="sc-tw-raid" min="0" value="1" oninput="updateSubathonCalculator()" /></div>
+                <div class="field"><label>Canjes Puntos</label><input type="number" id="sc-cp-count" min="0" value="2" oninput="updateSubathonCalculator()" /></div>
+                <div class="field"><label>Kick Subs</label><input type="number" id="sc-k-sub" min="0" value="2" oninput="updateSubathonCalculator()" /></div>
+                <div class="field"><label>Kick Gifts</label><input type="number" id="sc-k-gift" min="0" value="2" oninput="updateSubathonCalculator()" /></div>
+                <div class="field"><label>KICKs</label><input type="number" id="sc-k-kicks" min="0" step="100" value="200" oninput="updateSubathonCalculator()" /></div>
+                <div class="field"><label>Kick Hosts</label><input type="number" id="sc-k-host" min="0" value="0" oninput="updateSubathonCalculator()" /></div>
+                <div class="field"><label>YT Miembros</label><input type="number" id="sc-yt-mem" min="0" value="2" oninput="updateSubathonCalculator()" /></div>
+                <div class="field"><label>YT Gift Mem</label><input type="number" id="sc-yt-gift" min="0" value="1" oninput="updateSubathonCalculator()" /></div>
+                <div class="field"><label>YT SuperChat $</label><input type="number" id="sc-yt-sc" min="0" value="10" oninput="updateSubathonCalculator()" /></div>
+                <div class="field"><label>YT Sticker $</label><input type="number" id="sc-yt-ss" min="0" value="5" oninput="updateSubathonCalculator()" /></div>
+              </div>
+              <div id="sub-calc-result" style="font-size:13px; color:var(--px-text); line-height:1.5;"></div>
+            </div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <select id="sub-sim-preset" style="flex:1; min-width:190px;">
+                <option value="twitch|sub|Tier 1">Twitch · Sub Tier 1</option>
+                <option value="twitch|sub|Tier 2">Twitch · Sub Tier 2</option>
+                <option value="twitch|sub|Tier 3">Twitch · Sub Tier 3</option>
+                <option value="twitch|giftsub|5">Twitch · 5 Gift Subs</option>
+                <option value="twitch|cheer|500">Twitch · 500 Bits</option>
+                <option value="twitch|redemption|Sumar 5 min">Twitch · Canje "Sumar 5 min"</option>
+                <option value="kick|giftsub|3">Kick · 3 Gift Subs</option>
+                <option value="kick|cheer|300">Kick · 300 KICKs</option>
+                <option value="youtube|sub|Member">YouTube · Miembro</option>
+                <option value="youtube|cheer|$5.00">YouTube · Super Chat $5</option>
+                <option value="youtube|supersticker|$3.00">YouTube · Super Sticker $3</option>
+              </select>
+              <button class="btn-gold" onclick="simulateSubathonEvent()">🧪 Simular</button>
+              <button onclick="copyUrl('/widgets/subathon.html')">📋 Copiar URL</button>
+            </div>
+            <div style="font-size:11.5px; color:var(--px-muted);">
+              URL OBS: <code>/widgets/subathon.html</code> (o <code>/widgets/subathon.html?transparent=1</code>)
+            </div>
+            <div id="sub-history-list" style="font-size:12px; color:var(--px-muted);"></div>
+          </section>
         </div>
 
         <!-- Right 5 Cols: Previews, Chat Stats & Monedas -->
@@ -3555,6 +3968,9 @@
             </div>
             <div class="preview-stage" style="height:210px; margin-top:8px;">
               <iframe class="lazy-preview-frame" data-src="/widgets/giveaway.html?muted=1" src="about:blank" title="Vista previa sorteo" style="width:100%; height:100%; border:none;"></iframe>
+            </div>
+            <div class="preview-stage" style="height:185px; margin-top:8px;">
+              <iframe class="lazy-preview-frame" data-src="/widgets/subathon.html?muted=1" src="about:blank" title="Vista previa maratón" style="width:100%; height:100%; border:none;"></iframe>
             </div>
           </section>
 
@@ -7766,6 +8182,270 @@
           ? 'Top: ' + snap.leaderboard.slice(0, 6).map((x, i) => `#${i + 1} ${x.username} (${x.points})`).join(' · ')
           : 'Sin saldos registrados todavía.';
       }
+      if (cfg.subathon) renderSubathonAll(cfg.subathon);
+    }
+
+    let subathonState = null;
+    let subathonCpRulesDraft = [];
+    let subathonClockTimer = null;
+
+    function fmtSubClock(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function fmtSubHuman(totalSec) {
+      const s = Math.max(0, Math.round(totalSec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      if (h > 0) return `${h}h ${String(m).padStart(2, '0')}m`;
+      return `${m}m ${String(r).padStart(2, '0')}s`;
+    }
+
+    function tickSubathonDashboardClock() {
+      const clock = document.getElementById('sub-live-clock');
+      const status = document.getElementById('sub-live-status');
+      if (!clock || !subathonState) return;
+      let rem = Number(subathonState.remainingSeconds || 0);
+      if (subathonState.isRunning && Number(subathonState.targetEndUnixMs || 0) > 0) {
+        rem = Math.max(0, Math.ceil((Number(subathonState.targetEndUnixMs) - Date.now()) / 1000));
+      }
+      clock.textContent = fmtSubClock(rem);
+      if (status) {
+        status.textContent = rem === 0 ? 'FINALIZADO' : subathonState.isRunning ? 'EN VIVO' : 'EN PAUSA';
+        status.style.color = rem === 0 ? '#f87171' : subathonState.isRunning ? '#22c55e' : 'var(--px-info)';
+      }
+    }
+
+    function renderSubathonCpRulesEditor() {
+      const box = document.getElementById('sub-cp-rules-list');
+      if (!box) return;
+      box.innerHTML = '';
+      subathonCpRulesDraft.forEach((rule, idx) => {
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex; gap:6px; align-items:center; flex-wrap:wrap;';
+        const en = document.createElement('input');
+        en.type = 'checkbox'; en.checked = rule.enabled !== false;
+        en.addEventListener('change', () => { subathonCpRulesDraft[idx].enabled = en.checked; updateSubathonCalculator(); });
+        const title = document.createElement('input');
+        title.type = 'text'; title.value = rule.title || ''; title.placeholder = 'Nombre del canje'; title.style.flex = '1'; title.style.minWidth = '130px';
+        title.addEventListener('input', () => { subathonCpRulesDraft[idx].title = title.value; });
+        const mode = document.createElement('select');
+        mode.innerHTML = '<option value="contains">Contiene</option><option value="exact">Exacto</option>';
+        mode.value = rule.matchMode || 'contains';
+        mode.style.width = '98px';
+        mode.addEventListener('change', () => { subathonCpRulesDraft[idx].matchMode = mode.value; });
+        const sec = document.createElement('input');
+        sec.type = 'number'; sec.min = '0'; sec.value = rule.seconds ?? 300; sec.style.width = '76px';
+        sec.title = 'Segundos a sumar';
+        sec.addEventListener('input', () => { subathonCpRulesDraft[idx].seconds = Math.max(0, Number(sec.value || 0)); updateSubathonCalculator(); });
+        const lbl = document.createElement('span');
+        lbl.textContent = 's'; lbl.style.fontSize = '12px';
+        const del = document.createElement('button');
+        del.className = 'btn-danger'; del.style.padding = '4px 8px'; del.textContent = '✕';
+        del.addEventListener('click', () => { subathonCpRulesDraft.splice(idx, 1); renderSubathonCpRulesEditor(); updateSubathonCalculator(); });
+        row.appendChild(en); row.appendChild(title); row.appendChild(mode); row.appendChild(sec); row.appendChild(lbl); row.appendChild(del);
+        box.appendChild(row);
+      });
+    }
+
+    function addSubathonCpRuleRow() {
+      subathonCpRulesDraft.push({
+        id: `cp-${Date.now()}`,
+        title: 'Nuevo canje',
+        matchMode: 'contains',
+        seconds: 300,
+        enabled: true
+      });
+      renderSubathonCpRulesEditor();
+      updateSubathonCalculator();
+    }
+
+    function updateSubathonCalculator() {
+      const out = document.getElementById('sub-calc-result');
+      if (!out) return;
+      const gN = (id) => Math.max(0, Number(document.getElementById(id)?.value || 0));
+      const gC = (id) => Boolean(document.getElementById(id)?.checked);
+      const mult = Math.max(0.1, Number(document.getElementById('sub-mult')?.value || 1));
+      const initSec = gN('sub-init-min') * 60;
+      const maxSec = gN('sub-max-hs') * 3600;
+
+      const twBase =
+        (gC('sub-r-tw-t1-en') ? gN('sc-tw-t1') * gN('sub-r-tw-t1-s') : 0) +
+        (gC('sub-r-tw-t2-en') ? gN('sc-tw-t2') * gN('sub-r-tw-t2-s') : 0) +
+        (gC('sub-r-tw-t3-en') ? gN('sc-tw-t3') * gN('sub-r-tw-t3-s') : 0) +
+        (gC('sub-r-tw-gift-en') ? gN('sc-tw-gift') * gN('sub-r-tw-gift-s') : 0) +
+        (gC('sub-r-tw-bits-en') ? Math.floor(gN('sc-tw-bits') / Math.max(1, gN('sub-r-tw-bits-u'))) * gN('sub-r-tw-bits-s') : 0) +
+        (gC('sub-r-tw-follow-en') ? gN('sc-tw-follow') * gN('sub-r-tw-follow-s') : 0) +
+        (gC('sub-r-tw-raid-en') ? gN('sc-tw-raid') * gN('sub-r-tw-raid-s') : 0);
+
+      const firstActiveCp = subathonCpRulesDraft.find((r) => r.enabled !== false && Number(r.seconds || 0) > 0);
+      const cpSec = firstActiveCp ? gN('sc-cp-count') * Number(firstActiveCp.seconds || 0) : 0;
+
+      const kickBase =
+        (gC('sub-r-k-sub-en') ? gN('sc-k-sub') * gN('sub-r-k-sub-s') : 0) +
+        (gC('sub-r-k-gift-en') ? gN('sc-k-gift') * gN('sub-r-k-gift-s') : 0) +
+        (gC('sub-r-k-kicks-en') ? Math.floor(gN('sc-k-kicks') / Math.max(1, gN('sub-r-k-kicks-u'))) * gN('sub-r-k-kicks-s') : 0) +
+        (gC('sub-r-k-host-en') ? gN('sc-k-host') * gN('sub-r-k-host-s') : 0);
+
+      const ytBase =
+        (gC('sub-r-yt-mem-en') ? gN('sc-yt-mem') * gN('sub-r-yt-mem-s') : 0) +
+        (gC('sub-r-yt-gift-en') ? gN('sc-yt-gift') * gN('sub-r-yt-gift-s') : 0) +
+        (gC('sub-r-yt-sc-en') ? Math.floor(gN('sc-yt-sc') / Math.max(0.5, gN('sub-r-yt-sc-u'))) * gN('sub-r-yt-sc-s') : 0) +
+        (gC('sub-r-yt-ss-en') ? Math.floor(gN('sc-yt-ss') / Math.max(0.5, gN('sub-r-yt-ss-u'))) * gN('sub-r-yt-ss-s') : 0);
+
+      const twTotal = Math.round((twBase + cpSec) * mult);
+      const kickTotal = Math.round(kickBase * mult);
+      const ytTotal = Math.round(ytBase * mult);
+      const added = twTotal + kickTotal + ytTotal;
+      let total = initSec + added;
+      let capText = '';
+      if (maxSec > 0 && total > maxSec) {
+        total = maxSec;
+        capText = ' (tope máximo alcanzado)';
+      }
+      const finish = new Date(Date.now() + total * 1000);
+      const finishStr = finish.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      out.textContent = `Tiempo extra: +${fmtSubHuman(added)} (TW: ${fmtSubHuman(twTotal)} · Kick: ${fmtSubHuman(kickTotal)} · YT: ${fmtSubHuman(ytTotal)}) · Duración total: ${fmtSubHuman(total)}${capText} · Fin estimado si arranca ahora: ~${finishStr}`;
+    }
+
+    function renderSubathonAll(sub) {
+      if (!sub) return;
+      subathonState = sub;
+      const setV = (id, v) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v; };
+      const setC = (id, v) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.checked = Boolean(v); };
+      setV('sub-title', sub.title || 'MARATÓN DE SUBS');
+      setV('sub-init-min', Math.max(1, Math.round(Number(sub.initialSeconds || 7200) / 60)));
+      setV('sub-max-hs', Number(sub.maxSeconds || 0) / 3600);
+      setV('sub-mult', sub.multiplier ?? 1.0);
+      setV('sub-theme', sub.theme || 'neon');
+      setV('sub-accent', sub.accentColor || '#ff2a85');
+      setC('sub-enabled', sub.enabled !== false);
+      setC('sub-transparent', Boolean(sub.transparentMode));
+      setC('sub-announce', sub.announceInChat !== false);
+      setC('sub-show-progress', sub.showProgress !== false);
+      setC('sub-show-recent', sub.showRecentEvent !== false);
+
+      const r = sub.rules || {};
+      const applyR = (prefix, obj, defEn, defSec, unitKey, defUnit) => {
+        setC(`${prefix}-en`, obj?.enabled !== undefined ? obj.enabled : defEn);
+        setV(`${prefix}-s`, obj?.seconds ?? defSec);
+        if (unitKey) setV(`${prefix}-${unitKey === 'minViewers' ? 'm' : 'u'}`, obj?.[unitKey] ?? defUnit);
+      };
+      applyR('sub-r-tw-t1', r.twitchSubT1, true, 300);
+      applyR('sub-r-tw-t2', r.twitchSubT2, true, 600);
+      applyR('sub-r-tw-t3', r.twitchSubT3, true, 1200);
+      applyR('sub-r-tw-gift', r.twitchGiftSub, true, 300);
+      applyR('sub-r-tw-bits', r.twitchBits, true, 60, 'unitSize', 100);
+      applyR('sub-r-tw-follow', r.twitchFollow, false, 30);
+      applyR('sub-r-tw-raid', r.twitchRaid, true, 120, 'minViewers', 2);
+      applyR('sub-r-k-sub', r.kickSub, true, 300);
+      applyR('sub-r-k-gift', r.kickGiftSub, true, 300);
+      applyR('sub-r-k-kicks', r.kickKicks, true, 60, 'unitSize', 100);
+      applyR('sub-r-k-follow', r.kickFollow, false, 30);
+      applyR('sub-r-k-host', r.kickHost, true, 120, 'minViewers', 2);
+      applyR('sub-r-yt-mem', r.ytMember, true, 300);
+      applyR('sub-r-yt-gift', r.ytGiftMember, true, 300);
+      applyR('sub-r-yt-sc', r.ytSuperChat, true, 60, 'unitSize', 1);
+      applyR('sub-r-yt-ss', r.ytSuperSticker, true, 60, 'unitSize', 1);
+
+      if (Array.isArray(sub.channelPointRules) && !document.getElementById('sub-cp-rules-list')?.contains(document.activeElement)) {
+        subathonCpRulesDraft = sub.channelPointRules.map((x) => ({ ...x }));
+        renderSubathonCpRulesEditor();
+      }
+
+      const statsEl = document.getElementById('sub-live-stats');
+      if (statsEl) {
+        statsEl.textContent = `Sumado: +${fmtSubHuman(Number(sub.totalAddedSeconds || 0))} · Eventos: ${Number(sub.totalEvents || 0)}`;
+      }
+      const histEl = document.getElementById('sub-history-list');
+      if (histEl) {
+        histEl.textContent = Array.isArray(sub.history) && sub.history.length > 0
+          ? 'Últimos ajustes: ' + sub.history.slice(0, 5).map((h) => `[${String(h.platform || '').toUpperCase()}] @${h.user}: ${h.deltaSeconds >= 0 ? '+' : '-'}${fmtSubHuman(Math.abs(h.deltaSeconds))} (${h.reason})`).join(' · ')
+          : '';
+      }
+      tickSubathonDashboardClock();
+      updateSubathonCalculator();
+      if (!subathonClockTimer) subathonClockTimer = setInterval(tickSubathonDashboardClock, 1000);
+    }
+
+    async function saveSubathonConfig() {
+      try {
+        const gN = (id, d = 0) => Number(document.getElementById(id)?.value ?? d);
+        const gC = (id) => Boolean(document.getElementById(id)?.checked);
+        const res = await apiPost('/api/community/config', {
+          section: 'subathon',
+          config: {
+            enabled: gC('sub-enabled'),
+            title: (document.getElementById('sub-title')?.value || 'MARATÓN DE SUBS').trim(),
+            theme: document.getElementById('sub-theme')?.value || 'neon',
+            accentColor: document.getElementById('sub-accent')?.value || '#ff2a85',
+            transparentMode: gC('sub-transparent'),
+            announceInChat: gC('sub-announce'),
+            showProgress: gC('sub-show-progress'),
+            showRecentEvent: gC('sub-show-recent'),
+            initialSeconds: Math.max(60, Math.round(gN('sub-init-min', 120) * 60)),
+            maxSeconds: Math.max(0, Math.round(gN('sub-max-hs', 0) * 3600)),
+            multiplier: Math.max(0.1, Math.min(10, gN('sub-mult', 1))),
+            rules: {
+              twitchSubT1: { enabled: gC('sub-r-tw-t1-en'), seconds: Math.max(0, gN('sub-r-tw-t1-s', 300)) },
+              twitchSubT2: { enabled: gC('sub-r-tw-t2-en'), seconds: Math.max(0, gN('sub-r-tw-t2-s', 600)) },
+              twitchSubT3: { enabled: gC('sub-r-tw-t3-en'), seconds: Math.max(0, gN('sub-r-tw-t3-s', 1200)) },
+              twitchGiftSub: { enabled: gC('sub-r-tw-gift-en'), seconds: Math.max(0, gN('sub-r-tw-gift-s', 300)) },
+              twitchBits: { enabled: gC('sub-r-tw-bits-en'), seconds: Math.max(0, gN('sub-r-tw-bits-s', 60)), unitSize: Math.max(1, gN('sub-r-tw-bits-u', 100)) },
+              twitchFollow: { enabled: gC('sub-r-tw-follow-en'), seconds: Math.max(0, gN('sub-r-tw-follow-s', 30)) },
+              twitchRaid: { enabled: gC('sub-r-tw-raid-en'), seconds: Math.max(0, gN('sub-r-tw-raid-s', 120)), minViewers: Math.max(1, gN('sub-r-tw-raid-m', 2)) },
+              kickSub: { enabled: gC('sub-r-k-sub-en'), seconds: Math.max(0, gN('sub-r-k-sub-s', 300)) },
+              kickGiftSub: { enabled: gC('sub-r-k-gift-en'), seconds: Math.max(0, gN('sub-r-k-gift-s', 300)) },
+              kickKicks: { enabled: gC('sub-r-k-kicks-en'), seconds: Math.max(0, gN('sub-r-k-kicks-s', 60)), unitSize: Math.max(1, gN('sub-r-k-kicks-u', 100)) },
+              kickFollow: { enabled: gC('sub-r-k-follow-en'), seconds: Math.max(0, gN('sub-r-k-follow-s', 30)) },
+              kickHost: { enabled: gC('sub-r-k-host-en'), seconds: Math.max(0, gN('sub-r-k-host-s', 120)), minViewers: Math.max(1, gN('sub-r-k-host-m', 2)) },
+              ytMember: { enabled: gC('sub-r-yt-mem-en'), seconds: Math.max(0, gN('sub-r-yt-mem-s', 300)) },
+              ytGiftMember: { enabled: gC('sub-r-yt-gift-en'), seconds: Math.max(0, gN('sub-r-yt-gift-s', 300)) },
+              ytSuperChat: { enabled: gC('sub-r-yt-sc-en'), seconds: Math.max(0, gN('sub-r-yt-sc-s', 60)), unitSize: Math.max(0.5, gN('sub-r-yt-sc-u', 1)) },
+              ytSuperSticker: { enabled: gC('sub-r-yt-ss-en'), seconds: Math.max(0, gN('sub-r-yt-ss-s', 60)), unitSize: Math.max(0.5, gN('sub-r-yt-ss-u', 1)) }
+            },
+            channelPointRules: subathonCpRulesDraft.filter((r) => (r.title || '').trim())
+          }
+        });
+        if (res.community) renderCommunityAll(res.community);
+        showToast('Configuración de maratón guardada');
+      } catch (err) { showToast(err.message || 'Error guardando maratón', 'error'); }
+    }
+
+    async function subathonAction(action) {
+      try {
+        const res = await apiPost('/api/community/subathon/action', { action });
+        if (res.community) renderCommunityAll(res.community);
+      } catch (err) { showToast(err.message || 'Error en maratón', 'error'); }
+    }
+
+    async function subathonAddManual(deltaSeconds) {
+      try {
+        const res = await apiPost('/api/community/subathon/action', { action: 'add', deltaSeconds, reason: 'Ajuste manual' });
+        if (res.community) renderCommunityAll(res.community);
+      } catch (err) { showToast(err.message || 'Error ajustando tiempo', 'error'); }
+    }
+
+    async function simulateSubathonEvent() {
+      const raw = document.getElementById('sub-sim-preset')?.value || 'twitch|sub|Tier 1';
+      const [platform, type, param] = raw.split('|');
+      const payload = { action: 'simulate', platform, type, user: 'TestViewer' };
+      if (type === 'sub') payload.tier = param;
+      else if (type === 'giftsub') payload.count = Number(param || 1);
+      else if (type === 'cheer' && platform !== 'youtube') payload.bits = Number(param || 100);
+      else if (type === 'redemption') payload.rewardTitle = param;
+      else if (type === 'cheer' && platform === 'youtube') { payload.subtype = 'superchat'; payload.amountDisplay = param; }
+      else if (type === 'supersticker') { payload.type = 'cheer'; payload.subtype = 'supersticker'; payload.amountDisplay = param; }
+      try {
+        const res = await apiPost('/api/community/subathon/action', payload);
+        if (res.community) renderCommunityAll(res.community);
+        showToast('Evento de prueba aplicado a la maratón');
+      } catch (err) { showToast(err.message || 'Error simulando evento', 'error'); }
     }
 
     async function saveWheelConfig() {
@@ -7904,6 +8584,7 @@
 
     window.companionBus.on('community:update', (c) => renderCommunityAll(c));
     window.companionBus.on('community:stats', (s) => renderCommunityStatsOnly(s));
+    window.companionBus.on('subathon:update', (s) => renderSubathonAll(s));
     window.companionBus.on('giveaway:update', (ev) => {
       if (communityState && communityState.config && communityState.config.giveaway) {
         if (typeof ev.isOpen === 'boolean') communityState.config.giveaway.isOpen = ev.isOpen;

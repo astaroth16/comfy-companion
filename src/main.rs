@@ -165,6 +165,13 @@ fn main() {
         "youtube",
         Arc::clone(&youtube) as Arc<dyn PlatformChatSender>,
     );
+    let comm_for_hook = Arc::clone(&community);
+    let router_for_hook = Arc::clone(&chat_router);
+    state.set_alert_hook(Arc::new(move |entry| {
+        if let Some((platform, reply)) = comm_for_hook.on_platform_alert(entry) {
+            router_for_hook.broadcast_bot_reply(Some(&platform), &reply);
+        }
+    }));
     let obs = Arc::new(OBSClient::new(Arc::clone(&state)));
 
     let ctx = Arc::new(ServerCtx {

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>ComfyGamers - Maratón de Subs</title>
+  <link rel="stylesheet" href="/shared/theme.css" />
+  <style>
+    html, body {
+      width: 100%; height: 100%; margin: 0; padding: 0;
+      background: transparent; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Rajdhani', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    .sub-stage {
+      --s-accent: #ff2a85;
+      --s-panel: rgba(14, 10, 28, 0.92);
+      --s-border: #ff2a85;
+      --s-text: #ffffff;
+      --s-sub: #ffd166;
+      position: relative;
+      min-width: 320px;
+      padding: 16px 26px;
+      border-radius: 20px;
+      background: var(--s-panel);
+      border: 2.5px solid var(--s-border);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 24px color-mix(in srgb, var(--s-accent) 40%, transparent);
+      color: var(--s-text);
+      text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      transform-origin: center center;
+      transition: opacity 0.25s ease, background 0.25s ease;
+    }
+    .sub-stage[data-theme="pixelart"] {
+      --s-panel: #181425; --s-border: #e4a672; --s-text: #ffffff; --s-sub: #feae34;
+      border-radius: 0; font-family: 'Silkscreen', 'Consolas', monospace;
+      box-shadow: 0 0 0 4px #0b0814, 6px 6px 0 4px rgba(0, 0, 0, 0.65);
+    }
+    .sub-stage[data-theme="frutiger-aero"] {
+      --s-panel: linear-gradient(155deg, rgba(214, 244, 255, 0.92), rgba(132, 212, 246, 0.88));
+      --s-border: rgba(255, 255, 255, 0.92); --s-text: #062840; --s-sub: #0284c7;
+      backdrop-filter: blur(16px) saturate(160%);
+    }
+    .sub-stage[data-theme="gold-arcade"] {
+      --s-panel: linear-gradient(155deg, #1a1207, #2e1d08);
+      --s-border: #facc15; --s-text: #fefce8; --s-sub: #fde047;
+    }
+    .sub-stage[data-theme="sakura"] {
+      --s-panel: linear-gradient(155deg, rgba(38, 18, 34, 0.94), rgba(22, 12, 24, 0.95));
+      --s-border: #f4a6c2; --s-text: #fff2f7; --s-sub: #7ce8ff;
+    }
+    .sub-stage[data-transparent="1"] {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      padding: 8px 14px;
+    }
+    .sub-stage[data-transparent="1"] .sub-clock {
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.95), 0 0 18px color-mix(in srgb, var(--s-accent) 70%, transparent);
+    }
+    .sub-stage[data-transparent="1"] .sub-title {
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+    }
+
+    .sub-top {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .sub-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #94a3b8;
+      box-shadow: 0 0 8px rgba(148, 163, 184, 0.6);
+    }
+    .sub-stage[data-running="1"] .sub-dot {
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      animation: subPulse 1.4s ease-in-out infinite;
+    }
+    @keyframes subPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.7; }
+    }
+
+    .sub-clock {
+      font-family: 'Orbitron', 'Consolas', monospace;
+      font-size: 54px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: 0.05em;
+      font-variant-numeric: tabular-nums;
+      color: var(--s-text);
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.65), 0 0 16px color-mix(in srgb, var(--s-accent) 35%, transparent);
+    }
+    .sub-stage[data-ended="1"] .sub-clock {
+      color: #f87171;
+    }
+    .sub-stage.bump .sub-clock {
+      animation: clockBump 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes clockBump {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+
+    .sub-progress-wrap {
+      width: 100%; height: 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      margin-top: 2px;
+    }
+    .sub-progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--s-accent), var(--s-sub));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .sub-meta {
+      font-size: 12.5px; font-weight: 700; opacity: 0.92;
+      color: var(--s-sub);
+    }
+
+    .sub-toast {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px) scale(0.92);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(10, 8, 22, 0.92);
+      border: 1.5px solid var(--s-accent);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 5;
+    }
+    .sub-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-100%) scale(1);
+    }
+    .sub-plat {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      font-weight: 900;
+      background: #9146ff;
+      color: #fff;
+    }
+    .sub-plat[data-plat="kick"] { background: #53fc18; color: #0b0e0f; }
+    .sub-plat[data-plat="youtube"] { background: #ff0000; color: #fff; }
+    .sub-plat[data-plat="manual"] { background: #38bdf8; color: #082f49; }
+  </style>
+</head>
+<body>
+  <div id="sub-stage" class="sub-stage" data-theme="neon" data-transparent="0" data-running="0" data-ended="0">
+    <div id="sub-toast" class="sub-toast">
+      <span id="sub-toast-plat" class="sub-plat" data-plat="twitch">TWITCH</span>
+      <span id="sub-toast-text">+5:00 · @Viewer</span>
+    </div>
+    <div class="sub-top">
+      <span class="sub-dot"></span>
+      <span id="sub-title" class="sub-title">MARATÓN DE SUBS</span>
+    </div>
+    <div id="sub-clock" class="sub-clock">02:00:00</div>
+    <div id="sub-progress-wrap" class="sub-progress-wrap" style="display:none;">
+      <div id="sub-progress-fill" class="sub-progress-fill"></div>
+    </div>
+    <div id="sub-meta" class="sub-meta">En pausa</div>
+  </div>
+
+  <script src="/shared/ws-client.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const urlTransparent = params.get('transparent') === '1';
+    let isMuted = params.get('muted') === '1';
+    window.addEventListener('message', (e) => {
+      if (e.data && e.data.type === 'set-muted') isMuted = Boolean(e.data.muted);
+    });
+
+    const stage = document.getElementById('sub-stage');
+    const titleEl = document.getElementById('sub-title');
+    const clockEl = document.getElementById('sub-clock');
+    const progWrap = document.getElementById('sub-progress-wrap');
+    const progFill = document.getElementById('sub-progress-fill');
+    const metaEl = document.getElementById('sub-meta');
+    const toastEl = document.getElementById('sub-toast');
+    const toastPlat = document.getElementById('sub-toast-plat');
+    const toastText = document.getElementById('sub-toast-text');
+
+    let subState = {
+      title: 'MARATÓN DE SUBS',
+      theme: 'neon',
+      accentColor: '#ff2a85',
+      transparentMode: false,
+      showProgress: true,
+      showRecentEvent: true,
+      isRunning: false,
+      remainingSeconds: 7200,
+      targetEndUnixMs: 0,
+      maxSeconds: 0,
+      totalAddedSeconds: 0,
+      totalEvents: 0
+    };
+    let toastTimer = null;
+    let audioCtx = null;
+
+    function fitStageToViewport() {
+      const w = stage.offsetWidth;
+      const h = stage.offsetHeight;
+      if (!w || !h) return;
+      const availW = Math.max(120, window.innerWidth - 24);
+      const availH = Math.max(80, window.innerHeight - 44);
+      const scale = Math.min(2.0, availW / w, availH / h);
+      stage.style.transform = `scale(${scale.toFixed(4)})`;
+    }
+
+    function fmtClock(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function fmtDelta(sec) {
+      const sign = sec < 0 ? '-' : '+';
+      const abs = Math.abs(Math.round(sec));
+      const h = Math.floor(abs / 3600);
+      const m = Math.floor((abs % 3600) / 60);
+      const r = abs % 60;
+      if (h > 0) return `${sign}${h}h ${String(m).padStart(2, '0')}m`;
+      if (m > 0) return `${sign}${m}:${String(r).padStart(2, '0')}`;
+      return `${sign}${r}s`;
+    }
+
+    function playChime() {
+      if (isMuted) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      [587.33, 880].forEach((f, i) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        const t = audioCtx.currentTime + i * 0.08;
+        osc.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.08, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+        osc.connect(g); g.connect(audioCtx.destination);
+        osc.start(t); osc.stop(t + 0.3);
+      });
+    }
+
+    function updateClock() {
+      let rem = Number(subState.remainingSeconds || 0);
+      if (subState.isRunning && Number(subState.targetEndUnixMs || 0) > 0) {
+        rem = Math.max(0, Math.ceil((Number(subState.targetEndUnixMs) - Date.now()) / 1000));
+      }
+      clockEl.textContent = fmtClock(rem);
+      stage.setAttribute('data-running', subState.isRunning && rem > 0 ? '1' : '0');
+      stage.setAttribute('data-ended', rem === 0 && !subState.isRunning && subState.totalEvents > 0 ? '1' : '0');
+
+      const maxSec = Number(subState.maxSeconds || 0);
+      if (subState.showProgress !== false && maxSec > 0) {
+        progWrap.style.display = 'block';
+        progFill.style.width = `${Math.min(100, (rem / maxSec) * 100).toFixed(1)}%`;
+      } else {
+        progWrap.style.display = 'none';
+      }
+
+      if (subState.showProgress !== false) {
+        const added = Number(subState.totalAddedSeconds || 0);
+        const statusTxt = rem === 0 ? '¡FINALIZADO!' : subState.isRunning ? 'EN VIVO' : 'EN PAUSA';
+        metaEl.textContent = added > 0 ? `${statusTxt} · ${fmtDelta(added)} sumado` : statusTxt;
+        metaEl.style.display = 'block';
+      } else {
+        metaEl.style.display = 'none';
+      }
+    }
+
+    function applySubathon(cfg) {
+      if (!cfg) return;
+      subState = { ...subState, ...cfg };
+      const isTransp = urlTransparent || Boolean(subState.transparentMode);
+      stage.setAttribute('data-theme', subState.theme || 'neon');
+      stage.setAttribute('data-transparent', isTransp ? '1' : '0');
+      stage.style.setProperty('--s-accent', subState.accentColor || '#ff2a85');
+      stage.style.setProperty('--s-border', subState.theme === 'frutiger-aero' ? 'rgba(255,255,255,0.92)' : (subState.accentColor || '#ff2a85'));
+      titleEl.textContent = subState.title || 'MARATÓN DE SUBS';
+      updateClock();
+      fitStageToViewport();
+    }
+
+    function showAddedToast(ev) {
+      if (!ev || subState.showRecentEvent === false) return;
+      const plat = String(ev.platform || 'manual').toLowerCase();
+      toastPlat.setAttribute('data-plat', plat);
+      toastPlat.textContent = plat.toUpperCase();
+      const deltaStr = fmtDelta(Number(ev.deltaSeconds || 0));
+      toastText.textContent = `${deltaStr} · @${ev.user || 'Viewer'} (${ev.reason || ''})`;
+      toastEl.classList.add('show');
+      stage.classList.remove('bump'); void stage.offsetWidth; stage.classList.add('bump');
+      if (Number(ev.deltaSeconds || 0) > 0) playChime();
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toastEl.classList.remove('show'); toastTimer = null; }, 4500);
+    }
+
+    const tickInterval = setInterval(updateClock, 250);
+    if (urlTransparent) stage.setAttribute('data-transparent', '1');
+    updateClock();
+    fitStageToViewport();
+    window.addEventListener('resize', fitStageToViewport);
+
+    window.companionBus.on('init', (d) => {
+      if (d?.community?.config?.subathon) applySubathon(d.community.config.subathon);
+    });
+    window.companionBus.on('subathon:update', (s) => applySubathon(s));
+    window.companionBus.on('community:update', (c) => {
+      if (c?.config?.subathon) applySubathon(c.config.subathon);
+    });
+    window.companionBus.on('subathon:added', (ev) => showAddedToast(ev));
+
+    window.addEventListener('pagehide', () => {
+      clearInterval(tickInterval);
+      if (toastTimer) clearTimeout(toastTimer);
+      if (audioCtx) { try { audioCtx.close(); } catch {} }
+    });
+  </script>
+</body>
+</html>

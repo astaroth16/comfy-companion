@@ -42,6 +42,7 @@ const WIDGET_CUSTOM_OVERLAY_HTML: &str = include_str!("../public/widgets/custom-
 const WIDGET_WHEEL_HTML: &str = include_str!("../public/widgets/wheel.html");
 const WIDGET_GIVEAWAY_HTML: &str = include_str!("../public/widgets/giveaway.html");
 const WIDGET_CHAT_STATS_HTML: &str = include_str!("../public/widgets/chat-stats.html");
+const WIDGET_SUBATHON_HTML: &str = include_str!("../public/widgets/subathon.html");
 const APP_ICON_ICO: &[u8] = include_bytes!("../assets/app_icon.ico");
 const APP_ICON_PNG: &[u8] = include_bytes!("../assets/app_icon.png");
 
@@ -354,6 +355,9 @@ fn handle_connection(mut stream: TcpStream, ctx: Arc<ServerCtx>) {
         }
         ("GET", "/widgets/chat-stats.html") | ("GET", "/widgets/chat-stats") => {
             let _ = send_response(&mut stream, 200, "OK", "text/html; charset=utf-8", WIDGET_CHAT_STATS_HTML.as_bytes(), &[("Cache-Control", "no-cache")]);
+        }
+        ("GET", "/widgets/subathon.html") | ("GET", "/widgets/subathon") => {
+            let _ = send_response(&mut stream, 200, "OK", "text/html; charset=utf-8", WIDGET_SUBATHON_HTML.as_bytes(), &[("Cache-Control", "no-cache")]);
         }
 
         // ==================== NOWBAR MODULAR WIDGET & SKINS ====================
@@ -896,6 +900,21 @@ fn handle_connection(mut stream: TcpStream, ctx: Arc<ServerCtx>) {
                 }
             };
             let _ = send_json(&mut stream, 200, &json!({ "ok": true, "community": snap }));
+        }
+
+        ("POST", "/api/community/subathon/action") => {
+            let body: Value = parse_body_json(&req.body);
+            match ctx.community.subathon_action(&body) {
+                Ok((snap, maybe_reply)) => {
+                    if let Some((platform, msg)) = maybe_reply {
+                        ctx.chat_router.broadcast_bot_reply(Some(&platform), &msg);
+                    }
+                    let _ = send_json(&mut stream, 200, &json!({ "ok": true, "community": snap }));
+                }
+                Err(e) => {
+                    let _ = send_json_error(&mut stream, 400, &e);
+                }
+            }
         }
 
         // ==================== ALERTS, CHAT & COMBO TESTS ====================

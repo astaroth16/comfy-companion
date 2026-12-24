@@ -12,6 +12,7 @@ const MAX_WORD_COUNTS: usize = 1000;
 const MAX_EMOTE_COUNTS: usize = 500;
 const MAX_WHEEL_HISTORY: usize = 25;
 const MAX_WINNERS_HISTORY: usize = 25;
+const MAX_SUBATHON_HISTORY: usize = 30;
 
 const DEFAULT_STOP_WORDS: &[&str] = &[
     // Spanish
@@ -112,8 +113,148 @@ pub fn default_community_config() -> Value {
                 { "id": "kw-f", "label": "F en el chat", "words": ["f", "rip"], "emoji": "💀", "color": "#ef4444", "count": 0 },
                 { "id": "kw-gg", "label": "GGs", "words": ["gg", "ggs"], "emoji": "🏆", "color": "#22c55e", "count": 0 }
             ]
-        }
+        },
+        "subathon": default_subathon_config()
     })
+}
+
+pub fn default_subathon_config() -> Value {
+    json!({
+        "enabled": true,
+        "title": "MARATÓN DE SUBS",
+        "theme": "neon",
+        "accentColor": "#ff2a85",
+        "transparentMode": false,
+        "announceInChat": true,
+        "showProgress": true,
+        "showRecentEvent": true,
+        "initialSeconds": 7200,
+        "maxSeconds": 0,
+        "multiplier": 1.0,
+        "isRunning": false,
+        "remainingSeconds": 7200,
+        "targetEndUnixMs": 0,
+        "totalAddedSeconds": 0,
+        "totalEvents": 0,
+        "rules": {
+            "twitchSubT1": { "enabled": true, "seconds": 300 },
+            "twitchSubT2": { "enabled": true, "seconds": 600 },
+            "twitchSubT3": { "enabled": true, "seconds": 1200 },
+            "twitchGiftSub": { "enabled": true, "seconds": 300 },
+            "twitchBits": { "enabled": true, "seconds": 60, "unitSize": 100 },
+            "twitchFollow": { "enabled": false, "seconds": 30 },
+            "twitchRaid": { "enabled": true, "seconds": 120, "minViewers": 2 },
+            "kickSub": { "enabled": true, "seconds": 300 },
+            "kickGiftSub": { "enabled": true, "seconds": 300 },
+            "kickKicks": { "enabled": true, "seconds": 60, "unitSize": 100 },
+            "kickFollow": { "enabled": false, "seconds": 30 },
+            "kickHost": { "enabled": true, "seconds": 120, "minViewers": 2 },
+            "ytMember": { "enabled": true, "seconds": 300 },
+            "ytGiftMember": { "enabled": true, "seconds": 300 },
+            "ytSuperChat": { "enabled": true, "seconds": 60, "unitSize": 1 },
+            "ytSuperSticker": { "enabled": true, "seconds": 60, "unitSize": 1 }
+        },
+        "channelPointRules": [
+            { "id": "cp-5m", "title": "Sumar 5 min", "matchMode": "contains", "seconds": 300, "enabled": true },
+            { "id": "cp-15m", "title": "Sumar 15 min", "matchMode": "contains", "seconds": 900, "enabled": true }
+        ],
+        "history": []
+    })
+}
+
+fn parse_currency_amount(raw: &str) -> f64 {
+    let mut num = String::new();
+    let mut has_dot = false;
+    let mut has_comma = false;
+    for ch in raw.chars() {
+        if ch.is_ascii_digit() {
+            num.push(ch);
+        } else if ch == '.' {
+            has_dot = true;
+            num.push(ch);
+        } else if ch == ',' {
+            has_comma = true;
+            num.push(ch);
+        } else if !num.is_empty() {
+            break;
+        }
+    }
+    if num.is_empty() {
+        return 1.0;
+    }
+    let normalized = if has_dot && has_comma {
+        // Assume last separator is decimal
+        let last_dot = num.rfind('.').unwrap_or(0);
+        let last_comma = num.rfind(',').unwrap_or(0);
+        if last_comma > last_dot {
+            num.replace('.', "").replace(',', ".")
+        } else {
+            num.replace(',', "")
+        }
+    } else if has_comma {
+        let parts: Vec<&str> = num.split(',').collect();
+        if parts.len() == 2 && parts[1].len() <= 2 {
+            num.replace(',', ".")
+        } else {
+            num.replace(',', "")
+        }
+    } else if has_dot {
+        let parts: Vec<&str> = num.split('.').collect();
+        if parts.len() > 2 || (parts.len() == 2 && parts[1].len() == 3) {
+            num.replace('.', "")
+        } else {
+            num
+        }
+    } else {
+        num
+    };
+    normalized.parse::<f64>().ok().filter(|v| *v > 0.0).unwrap_or(1.0)
+}
+
+fn compute_live_subathon(sub: &Value) -> Value {
+    let mut out = if sub.is_object() {
+        sub.clone()
+    } else {
+        default_subathon_config()
+    };
+    if let Some(obj) = out.as_object_mut() {
+        let defaults = default_subathon_config();
+        if let Some(def_obj) = defaults.as_object() {
+            for (k, v) in def_obj {
+                if !obj.contains_key(k) {
+                    obj.insert(k.clone(), v.clone());
+                }
+            }
+        }
+        let is_running = obj.get("isRunning").and_then(|v| v.as_bool()).unwrap_or(false);
+        let target_ms = obj.get("targetEndUnixMs").and_then(|v| v.as_u64()).unwrap_or(0);
+        if is_running && target_ms > 0 {
+            let now = now_unix_ms();
+            let rem_ms = target_ms.saturating_sub(now);
+            let rem_sec = if rem_ms == 0 { 0 } else { (rem_ms + 999) / 1000 };
+            obj.insert("remainingSeconds".to_string(), json!(rem_sec));
+            obj.insert("ended".to_string(), json!(rem_sec == 0));
+        } else {
+            let rem_sec = obj.get("remainingSeconds").and_then(|v| v.as_u64()).unwrap_or(0);
+            obj.insert("ended".to_string(), json!(rem_sec == 0 && !is_running && obj.get("totalEvents").and_then(|v| v.as_u64()).unwrap_or(0) > 0));
+        }
+    }
+    out
+}
+
+fn format_duration_short(sec: i64) -> String {
+    let sign = if sec < 0 { "-" } else { "+" };
+    let abs = sec.unsigned_abs();
+    let h = abs / 3600;
+    let m = (abs % 3600) / 60;
+    let s = abs % 60;
+    if h > 0 {
+        format!("{sign}{h}h {m:02}m {s:02}s")
+    } else if m > 0 {
+        format!("{sign}{m}m {s:02}s")
+    } else {
+        format!("{sign}{s}s")
+    }
 }
 
 #[derive(Clone, Debug)]
@@ -277,9 +418,18 @@ impl CommunityEngine {
 
     fn community_config(&self) -> Value {
         let comp = self.state.companion_snapshot();
-        comp.get("community")
+        let mut comm = comp
+            .get("community")
             .cloned()
-            .unwrap_or_else(default_community_config)
+            .unwrap_or_else(default_community_config);
+        if let Some(obj) = comm.as_object_mut() {
+            if !obj.contains_key("subathon") {
+                obj.insert("subathon".to_string(), default_subathon_config());
+            } else if let Some(sub) = obj.get("subathon").cloned() {
+                obj.insert("subathon".to_string(), compute_live_subathon(&sub));
+            }
+        }
+        comm
     }
 
     fn build_stats_payload(&self, cfg: &Value, rt: &CommunityRuntime) -> Value {
@@ -429,7 +579,7 @@ impl CommunityEngine {
     }
 
     pub fn update_config(&self, section: &str, patch: Value) -> Result<Value, String> {
-        if !matches!(section, "wheel" | "giveaway" | "chatStats" | "currency") {
+        if !matches!(section, "wheel" | "giveaway" | "chatStats" | "currency" | "subathon") {
             return Err("Sección de comunidad inválida.".to_string());
         }
         let mut wrapper = Map::new();
@@ -443,8 +593,352 @@ impl CommunityEngine {
             if let Some(st) = snap.get("stats") {
                 self.state.ws_hub.broadcast("community:stats", st.clone());
             }
+        } else if section == "subathon" {
+            if let Some(sub) = snap.pointer("/config/subathon") {
+                self.state.ws_hub.broadcast("subathon:update", sub.clone());
+            }
         }
         Ok(snap)
+    }
+
+    pub fn subathon_action(&self, body: &Value) -> Result<(Value, Option<(String, String)>), String> {
+        let action = body.get("action").and_then(|v| v.as_str()).unwrap_or("");
+        match action {
+            "start" | "resume" => {
+                let mut sub = self.community_config().get("subathon").cloned().unwrap_or_else(default_subathon_config);
+                let live = compute_live_subathon(&sub);
+                let initial = live.get("initialSeconds").and_then(|v| v.as_u64()).unwrap_or(7200).max(10);
+                let cur_rem = live.get("remainingSeconds").and_then(|v| v.as_u64()).unwrap_or(initial);
+                let rem = if cur_rem == 0 { initial } else { cur_rem };
+                let target_ms = now_unix_ms() + rem * 1000;
+                if let Some(obj) = sub.as_object_mut() {
+                    obj.insert("isRunning".to_string(), json!(true));
+                    obj.insert("remainingSeconds".to_string(), json!(rem));
+                    obj.insert("targetEndUnixMs".to_string(), json!(target_ms));
+                }
+                self.state.update_companion(&json!({
+                    "community": {
+                        "subathon": {
+                            "isRunning": true,
+                            "remainingSeconds": rem,
+                            "targetEndUnixMs": target_ms
+                        }
+                    }
+                }));
+                let snap = self.snapshot();
+                if let Some(live_sub) = snap.pointer("/config/subathon") {
+                    self.state.ws_hub.broadcast("subathon:update", live_sub.clone());
+                }
+                self.state.ws_hub.broadcast("community:update", snap.clone());
+                Ok((snap, None))
+            }
+            "pause" => {
+                let sub = self.community_config().get("subathon").cloned().unwrap_or_else(default_subathon_config);
+                let live = compute_live_subathon(&sub);
+                let rem = live.get("remainingSeconds").and_then(|v| v.as_u64()).unwrap_or(0);
+                self.state.update_companion(&json!({
+                    "community": {
+                        "subathon": {
+                            "isRunning": false,
+                            "remainingSeconds": rem,
+                            "targetEndUnixMs": 0
+                        }
+                    }
+                }));
+                let snap = self.snapshot();
+                if let Some(live_sub) = snap.pointer("/config/subathon") {
+                    self.state.ws_hub.broadcast("subathon:update", live_sub.clone());
+                }
+                self.state.ws_hub.broadcast("community:update", snap.clone());
+                Ok((snap, None))
+            }
+            "reset" => {
+                let sub = self.community_config().get("subathon").cloned().unwrap_or_else(default_subathon_config);
+                let initial = sub.get("initialSeconds").and_then(|v| v.as_u64()).unwrap_or(7200).max(10);
+                self.state.update_companion(&json!({
+                    "community": {
+                        "subathon": {
+                            "isRunning": false,
+                            "remainingSeconds": initial,
+                            "targetEndUnixMs": 0,
+                            "totalAddedSeconds": 0,
+                            "totalEvents": 0,
+                            "history": []
+                        }
+                    }
+                }));
+                let snap = self.snapshot();
+                if let Some(live_sub) = snap.pointer("/config/subathon") {
+                    self.state.ws_hub.broadcast("subathon:update", live_sub.clone());
+                }
+                self.state.ws_hub.broadcast("community:update", snap.clone());
+                Ok((snap, None))
+            }
+            "add" => {
+                let delta = body.get("deltaSeconds").and_then(|v| v.as_i64()).unwrap_or(0);
+                let reason = body.get("reason").and_then(|v| v.as_str()).filter(|s| !s.trim().is_empty()).unwrap_or("Ajuste manual");
+                let user = body.get("user").and_then(|v| v.as_str()).filter(|s| !s.trim().is_empty()).unwrap_or("Streamer");
+                let reply = self.apply_subathon_delta(delta, "manual", user, reason, true);
+                let snap = self.snapshot();
+                Ok((snap, reply))
+            }
+            "simulate" => {
+                let fake_entry = json!({
+                    "platform": body.get("platform").and_then(|v| v.as_str()).unwrap_or("twitch"),
+                    "type": body.get("type").and_then(|v| v.as_str()).unwrap_or("sub"),
+                    "subtype": body.get("subtype").and_then(|v| v.as_str()).unwrap_or(""),
+                    "tier": body.get("tier").and_then(|v| v.as_str()).unwrap_or("Tier 1"),
+                    "count": body.get("count").and_then(|v| v.as_u64()).unwrap_or(1),
+                    "bits": body.get("bits").and_then(|v| v.as_u64()).unwrap_or(100),
+                    "amountDisplay": body.get("amountDisplay").and_then(|v| v.as_str()).unwrap_or("$5.00"),
+                    "viewers": body.get("viewers").and_then(|v| v.as_u64()).unwrap_or(10),
+                    "rewardTitle": body.get("rewardTitle").and_then(|v| v.as_str()).unwrap_or("Sumar 5 min"),
+                    "user": body.get("user").and_then(|v| v.as_str()).unwrap_or("TestViewer")
+                });
+                let reply = self.apply_subathon_event(&fake_entry, true);
+                let snap = self.snapshot();
+                Ok((snap, reply))
+            }
+            _ => Err("Acción de maratón inválida.".to_string()),
+        }
+    }
+
+    pub fn on_platform_alert(&self, entry: &Value) -> Option<(String, String)> {
+        self.apply_subathon_event(entry, false)
+    }
+
+    fn apply_subathon_event(&self, entry: &Value, is_simulation: bool) -> Option<(String, String)> {
+        let cfg = self.community_config();
+        let sub = cfg.get("subathon")?;
+        if !sub.get("enabled").and_then(|v| v.as_bool()).unwrap_or(true) {
+            return None;
+        }
+        let is_running = sub.get("isRunning").and_then(|v| v.as_bool()).unwrap_or(false);
+        if !is_running && !is_simulation {
+            return None;
+        }
+        let platform = entry.get("platform").and_then(|v| v.as_str()).unwrap_or("twitch").to_ascii_lowercase();
+        let ev_type = entry.get("type").and_then(|v| v.as_str()).unwrap_or("").to_ascii_lowercase();
+        let subtype = entry.get("subtype").and_then(|v| v.as_str()).unwrap_or("").to_ascii_lowercase();
+        let user = entry.get("user").and_then(|v| v.as_str()).unwrap_or("Viewer").to_string();
+        let rules = sub.get("rules").cloned().unwrap_or_else(|| json!({}));
+
+        let rule_enabled = |key: &str, default_en: bool| -> bool {
+            rules.get(key).and_then(|r| r.get("enabled")).and_then(|v| v.as_bool()).unwrap_or(default_en)
+        };
+        let rule_sec = |key: &str, default_sec: i64| -> i64 {
+            rules.get(key).and_then(|r| r.get("seconds")).and_then(|v| v.as_i64()).unwrap_or(default_sec)
+        };
+        let rule_unit = |key: &str, default_u: f64| -> f64 {
+            rules.get(key).and_then(|r| r.get("unitSize")).and_then(|v| v.as_f64()).unwrap_or(default_u).max(0.01)
+        };
+        let rule_min_viewers = |key: &str, default_v: u64| -> u64 {
+            rules.get(key).and_then(|r| r.get("minViewers")).and_then(|v| v.as_u64()).unwrap_or(default_v)
+        };
+
+        let (base_seconds, reason): (i64, String) = match (platform.as_str(), ev_type.as_str()) {
+            ("twitch", "sub") | ("twitch", "resub") => {
+                let tier = entry.get("tier").and_then(|v| v.as_str()).unwrap_or("Tier 1");
+                if tier.contains('3') {
+                    if !rule_enabled("twitchSubT3", true) { return None; }
+                    (rule_sec("twitchSubT3", 1200), format!("Sub {tier}"))
+                } else if tier.contains('2') {
+                    if !rule_enabled("twitchSubT2", true) { return None; }
+                    (rule_sec("twitchSubT2", 600), format!("Sub {tier}"))
+                } else {
+                    if !rule_enabled("twitchSubT1", true) { return None; }
+                    (rule_sec("twitchSubT1", 300), format!("Sub {tier}"))
+                }
+            }
+            ("twitch", "giftsub") => {
+                if !rule_enabled("twitchGiftSub", true) { return None; }
+                let count = entry.get("count").and_then(|v| v.as_u64()).unwrap_or(1).max(1) as i64;
+                (rule_sec("twitchGiftSub", 300) * count, format!("{count} Gift Sub(s)"))
+            }
+            ("twitch", "cheer") => {
+                if !rule_enabled("twitchBits", true) { return None; }
+                let bits = entry.get("bits").and_then(|v| v.as_u64()).unwrap_or(0) as f64;
+                let unit = rule_unit("twitchBits", 100.0);
+                let mult_units = (bits / unit).floor() as i64;
+                if mult_units <= 0 { return None; }
+                (rule_sec("twitchBits", 60) * mult_units, format!("{} Bits", bits as u64))
+            }
+            ("twitch", "follow") => {
+                if !rule_enabled("twitchFollow", false) { return None; }
+                (rule_sec("twitchFollow", 30), "Nuevo Follow".to_string())
+            }
+            ("twitch", "raid") => {
+                if !rule_enabled("twitchRaid", true) { return None; }
+                let viewers = entry.get("viewers").and_then(|v| v.as_u64()).unwrap_or(1);
+                if viewers < rule_min_viewers("twitchRaid", 2) { return None; }
+                (rule_sec("twitchRaid", 120), format!("Raid ({viewers})"))
+            }
+            ("kick", "sub") | ("kick", "resub") => {
+                if !rule_enabled("kickSub", true) { return None; }
+                (rule_sec("kickSub", 300), "Sub Kick".to_string())
+            }
+            ("kick", "giftsub") => {
+                if !rule_enabled("kickGiftSub", true) { return None; }
+                let count = entry.get("count").and_then(|v| v.as_u64()).unwrap_or(1).max(1) as i64;
+                (rule_sec("kickGiftSub", 300) * count, format!("{count} Gift Kick"))
+            }
+            ("kick", "cheer") => {
+                if !rule_enabled("kickKicks", true) { return None; }
+                let amount = entry.get("bits").and_then(|v| v.as_u64()).unwrap_or(0) as f64;
+                let unit = rule_unit("kickKicks", 100.0);
+                let mult_units = (amount / unit).floor() as i64;
+                if mult_units <= 0 { return None; }
+                (rule_sec("kickKicks", 60) * mult_units, format!("{} KICKs", amount as u64))
+            }
+            ("kick", "follow") => {
+                if !rule_enabled("kickFollow", false) { return None; }
+                (rule_sec("kickFollow", 30), "Follow Kick".to_string())
+            }
+            ("kick", "raid") => {
+                if !rule_enabled("kickHost", true) { return None; }
+                let viewers = entry.get("viewers").and_then(|v| v.as_u64()).unwrap_or(1);
+                if viewers < rule_min_viewers("kickHost", 2) { return None; }
+                (rule_sec("kickHost", 120), format!("Host Kick ({viewers})"))
+            }
+            ("youtube", "sub") | ("youtube", "resub") => {
+                if !rule_enabled("ytMember", true) { return None; }
+                (rule_sec("ytMember", 300), "Miembro YT".to_string())
+            }
+            ("youtube", "giftsub") => {
+                if !rule_enabled("ytGiftMember", true) { return None; }
+                let count = entry.get("count").and_then(|v| v.as_u64()).unwrap_or(1).max(1) as i64;
+                (rule_sec("ytGiftMember", 300) * count, format!("{count} Gift Member YT"))
+            }
+            ("youtube", "cheer") => {
+                let amount_display = entry.get("amountDisplay").and_then(|v| v.as_str()).unwrap_or("$1.00");
+                let amount = parse_currency_amount(amount_display);
+                if subtype == "supersticker" {
+                    if !rule_enabled("ytSuperSticker", true) { return None; }
+                    let unit = rule_unit("ytSuperSticker", 1.0);
+                    let mult_units = (amount / unit).floor().max(1.0) as i64;
+                    (rule_sec("ytSuperSticker", 60) * mult_units, format!("Super Sticker {amount_display}"))
+                } else {
+                    if !rule_enabled("ytSuperChat", true) { return None; }
+                    let unit = rule_unit("ytSuperChat", 1.0);
+                    let mult_units = (amount / unit).floor().max(1.0) as i64;
+                    (rule_sec("ytSuperChat", 60) * mult_units, format!("Super Chat {amount_display}"))
+                }
+            }
+            (_, "redemption") => {
+                let title = entry.get("rewardTitle").and_then(|v| v.as_str()).unwrap_or("").trim();
+                if title.is_empty() { return None; }
+                let title_l = title.to_lowercase();
+                let cp_rules = sub.get("channelPointRules").and_then(|v| v.as_array())?;
+                let matched = cp_rules.iter().find(|r| {
+                    if !r.get("enabled").and_then(|v| v.as_bool()).unwrap_or(true) {
+                        return false;
+                    }
+                    let pattern = r.get("title").and_then(|v| v.as_str()).unwrap_or("").trim().to_lowercase();
+                    if pattern.is_empty() { return false; }
+                    let mode = r.get("matchMode").and_then(|v| v.as_str()).unwrap_or("contains");
+                    if mode == "exact" {
+                        title_l == pattern
+                    } else {
+                        title_l.contains(&pattern)
+                    }
+                })?;
+                let sec = matched.get("seconds").and_then(|v| v.as_i64()).unwrap_or(0);
+                if sec == 0 { return None; }
+                (sec, format!("Canje: {title}"))
+            }
+            _ => return None,
+        };
+
+        if base_seconds == 0 {
+            return None;
+        }
+        let mult = sub.get("multiplier").and_then(|v| v.as_f64()).unwrap_or(1.0).clamp(0.1, 10.0);
+        let delta = ((base_seconds as f64) * mult).round() as i64;
+        if delta == 0 {
+            return None;
+        }
+        self.apply_subathon_delta(delta, &platform, &user, &reason, false)
+    }
+
+    fn apply_subathon_delta(
+        &self,
+        delta: i64,
+        platform: &str,
+        user: &str,
+        reason: &str,
+        is_manual: bool,
+    ) -> Option<(String, String)> {
+        let cfg = self.community_config();
+        let sub = cfg.get("subathon").cloned().unwrap_or_else(default_subathon_config);
+        let live = compute_live_subathon(&sub);
+        let is_running = live.get("isRunning").and_then(|v| v.as_bool()).unwrap_or(false);
+        let cur_rem = live.get("remainingSeconds").and_then(|v| v.as_u64()).unwrap_or(0) as i64;
+        let max_sec = live.get("maxSeconds").and_then(|v| v.as_u64()).unwrap_or(0) as i64;
+
+        let mut next_rem = (cur_rem + delta).max(0);
+        let mut capped = false;
+        if max_sec > 0 && next_rem > max_sec {
+            next_rem = max_sec;
+            capped = true;
+        }
+        let applied_delta = next_rem - cur_rem;
+        let next_rem_u = next_rem as u64;
+        let target_ms = if is_running && next_rem_u > 0 {
+            now_unix_ms() + next_rem_u * 1000
+        } else {
+            0
+        };
+        let total_added = live.get("totalAddedSeconds").and_then(|v| v.as_i64()).unwrap_or(0) + applied_delta.max(0);
+        let total_events = live.get("totalEvents").and_then(|v| v.as_u64()).unwrap_or(0) + if is_manual { 0 } else { 1 };
+
+        let mut history = live.get("history").and_then(|v| v.as_array()).cloned().unwrap_or_default();
+        let hist_entry = json!({
+            "id": format!("sub-{}-{}", now_unix_ms(), self.rng_counter.fetch_add(1, Ordering::Relaxed)),
+            "platform": platform,
+            "user": user,
+            "reason": reason,
+            "deltaSeconds": applied_delta,
+            "capped": capped,
+            "ts": now_unix_ms()
+        });
+        history.insert(0, hist_entry.clone());
+        history.truncate(MAX_SUBATHON_HISTORY);
+
+        self.state.update_companion(&json!({
+            "community": {
+                "subathon": {
+                    "remainingSeconds": next_rem_u,
+                    "targetEndUnixMs": target_ms,
+                    "totalAddedSeconds": total_added,
+                    "totalEvents": total_events,
+                    "history": history
+                }
+            }
+        }));
+
+        let snap = self.snapshot();
+        if let Some(live_sub) = snap.pointer("/config/subathon") {
+            self.state.ws_hub.broadcast("subathon:update", live_sub.clone());
+        }
+        self.state.ws_hub.broadcast("subathon:added", hist_entry);
+        self.state.ws_hub.broadcast("community:update", snap);
+
+        let announce = live.get("announceInChat").and_then(|v| v.as_bool()).unwrap_or(true);
+        if announce && !is_manual && applied_delta != 0 {
+            let formatted = format_duration_short(applied_delta);
+            let cap_note = if capped { " (límite alcanzado)" } else { "" };
+            let target_plat = if matches!(platform, "twitch" | "kick" | "youtube") {
+                platform.to_string()
+            } else {
+                "twitch".to_string()
+            };
+            Some((
+                target_plat,
+                format!("⏱️ Maratón: @{user} sumó {formatted} ({reason}){cap_note}!"),
+            ))
+        } else {
+            None
+        }
     }
 
     pub fn spin_wheel(&self, triggered_by: &str, source: &str) -> Result<(Value, Option<String>), String> {
@@ -1585,5 +2079,54 @@ mod tests {
         for e in entries {
             assert_eq!(e.get("weight").and_then(|v| v.as_f64()), Some(2.0));
         }
+    }
+
+    #[test]
+    fn subathon_start_add_cap_and_multiplatform_rules() {
+        let engine = test_engine();
+        let _ = engine.update_config("subathon", json!({
+            "initialSeconds": 1000,
+            "remainingSeconds": 1000,
+            "maxSeconds": 5000,
+            "multiplier": 1.0,
+            "announceInChat": false
+        })).unwrap();
+
+        let (s1, _) = engine.subathon_action(&json!({ "action": "start" })).unwrap();
+        assert_eq!(s1.pointer("/config/subathon/isRunning").and_then(|v| v.as_bool()), Some(true));
+
+        // Twitch Sub T2 (+600)
+        engine.on_platform_alert(&json!({ "platform": "twitch", "type": "sub", "tier": "Tier 2", "user": "a" }));
+        // Twitch Gift Sub x3 (+900)
+        engine.on_platform_alert(&json!({ "platform": "twitch", "type": "giftsub", "count": 3, "user": "b" }));
+        // Twitch Bits 250 (+120)
+        engine.on_platform_alert(&json!({ "platform": "twitch", "type": "cheer", "bits": 250, "user": "c" }));
+        // Twitch Channel Point redemption "Sumar 5 min" (+300)
+        engine.on_platform_alert(&json!({ "platform": "twitch", "type": "redemption", "rewardTitle": "Sumar 5 min al timer", "user": "d" }));
+        // Kick Gift Sub x2 (+600)
+        engine.on_platform_alert(&json!({ "platform": "kick", "type": "giftsub", "count": 2, "user": "e" }));
+        // YouTube Super Chat "$5.00" (+300)
+        engine.on_platform_alert(&json!({ "platform": "youtube", "type": "cheer", "subtype": "superchat", "amountDisplay": "$5.00", "user": "f" }));
+
+        // Expected added: 600 + 900 + 120 + 300 + 600 + 300 = 2820
+        let snap = engine.snapshot();
+        assert_eq!(snap.pointer("/config/subathon/totalAddedSeconds").and_then(|v| v.as_i64()), Some(2820));
+        assert_eq!(snap.pointer("/config/subathon/totalEvents").and_then(|v| v.as_u64()), Some(6));
+
+        // Multiplier 2.0 + cap 5000 check
+        let _ = engine.update_config("subathon", json!({ "multiplier": 2.0 })).unwrap();
+        let _ = engine.subathon_action(&json!({ "action": "add", "deltaSeconds": 4000, "reason": "Boost" })).unwrap();
+        let snap_cap = engine.snapshot();
+        let rem = snap_cap.pointer("/config/subathon/remainingSeconds").and_then(|v| v.as_u64()).unwrap();
+        assert!(rem <= 5000, "expected remaining <= 5000, got {rem}");
+
+        let _ = engine.subathon_action(&json!({ "action": "pause" })).unwrap();
+        let snap_p = engine.snapshot();
+        assert_eq!(snap_p.pointer("/config/subathon/isRunning").and_then(|v| v.as_bool()), Some(false));
+
+        let _ = engine.subathon_action(&json!({ "action": "reset" })).unwrap();
+        let snap_r = engine.snapshot();
+        assert_eq!(snap_r.pointer("/config/subathon/remainingSeconds").and_then(|v| v.as_u64()), Some(1000));
+        assert_eq!(snap_r.pointer("/config/subathon/totalAddedSeconds").and_then(|v| v.as_i64()), Some(0));
     }
 }

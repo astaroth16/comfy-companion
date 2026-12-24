@@ -301,6 +301,7 @@ pub struct AppState {
     shutdown: AtomicBool,
     inner: Mutex<SharedInner>,
     notify: Condvar,
+    alert_hook: Mutex<Option<Arc<dyn Fn(&Value) + Send + Sync>>>,
 }
 
 fn default_image_style() -> Value {
@@ -758,6 +759,13 @@ impl AppState {
                 status: RuntimeStatus::default(),
             }),
             notify: Condvar::new(),
+            alert_hook: Mutex::new(None),
+        }
+    }
+
+    pub fn set_alert_hook(&self, hook: Arc<dyn Fn(&Value) + Send + Sync>) {
+        if let Ok(mut h) = self.alert_hook.lock() {
+            *h = Some(hook);
         }
     }
 
@@ -1569,6 +1577,13 @@ impl AppState {
 
         self.ws_hub
             .broadcast("history:update", json!({ "eventHistory": history }));
+
+        if update_state {
+            let hook = self.alert_hook.lock().ok().and_then(|g| g.clone());
+            if let Some(cb) = hook {
+                cb(&entry);
+            }
+        }
 
         entry
     }

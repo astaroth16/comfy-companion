@@ -1378,6 +1378,7 @@ impl YouTubeClient {
                 self.state.dispatch_alert(
                     json!({
                         "type": "cheer",
+                        "subtype": "superchat",
                         "platform": "youtube",
                         "user": display_name,
                         "bits": (micros / 10_000).max(1),
@@ -1416,6 +1417,7 @@ impl YouTubeClient {
                 self.state.dispatch_alert(
                     json!({
                         "type": "cheer",
+                        "subtype": "supersticker",
                         "platform": "youtube",
                         "user": display_name,
                         "bits": 100,
@@ -1720,6 +1722,7 @@ impl YouTubeClient {
                 self.state.dispatch_alert(
                     json!({
                         "type": "cheer",
+                        "subtype": "superchat",
                         "platform": "youtube",
                         "user": display_name,
                         "bits": 100,
@@ -1767,6 +1770,7 @@ impl YouTubeClient {
                 self.state.dispatch_alert(
                     json!({
                         "type": "cheer",
+                        "subtype": "supersticker",
                         "platform": "youtube",
                         "user": display_name,
                         "bits": 100,
